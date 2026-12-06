@@ -840,7 +840,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     } catch (error) {
       console.error(error);
       this.productsErrorMessage = error instanceof Error ? error.message : 'Error al cargar los productos.';
-      this.notificationService.error('Error de productos', this.productsErrorMessage);
+
     } finally {
       this.isLoadingProducts = false;
     }
@@ -855,7 +855,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     } catch (error) {
       console.error(error);
       this.servicesErrorMessage = error instanceof Error ? error.message : 'Error al cargar los servicios.';
-      this.notificationService.error('Error de servicios', this.servicesErrorMessage);
+
     } finally {
       this.isLoadingServices = false;
     }
@@ -874,7 +874,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     } catch (error) {
       console.error(error);
       this.cashErrorMessage = error instanceof Error ? error.message : 'Error al cargar los movimientos de caja.';
-      this.notificationService.error('Error de caja', this.cashErrorMessage);
+
     } finally {
       this.isLoadingCash = false;
     }
@@ -899,7 +899,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     } catch (error) {
       console.error(error);
       this.inventoryErrorMessage = error instanceof Error ? error.message : 'Error al cargar el inventario.';
-      this.notificationService.error('Error de inventario', this.inventoryErrorMessage);
+
     } finally {
       this.isLoadingInventory = false;
     }
@@ -918,7 +918,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     } catch (error) {
       console.error(error);
       this.supportErrorMessage = error instanceof Error ? error.message : 'Error al cargar los tickets de soporte.';
-      this.notificationService.error('Error de soporte', this.supportErrorMessage);
+
     } finally {
       this.isLoadingSupport = false;
     }

@@ -20,8 +20,8 @@
   --success: #4d8f58;
   --overlay-button: rgba(26, 17, 15, 0.78);
   --shadow-soft: 0 24px 70px rgba(90, 60, 45, 0.12);
-  --font-body: 'Manrope', 'Segoe UI', sans-serif;
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-body);
 }
 
 :root[data-theme='dark'] {
@@ -102,3 +102,148 @@ h5,
 h6 {
   letter-spacing: -0.03em;
 }
+
+/* Editorial storefront: shared, lightweight artwork and mobile navigation. */
+:root {
+  --bg: #fff;
+  --bg-soft: #f7f7f9;
+  --surface: #f5f5f7;
+  --surface-card: #fff;
+  --surface-card-muted: #f5f5f7;
+  --surface-card-strong: #fff;
+  --text: #1d1d1f;
+  --muted: #515157;
+  --line: #e3e4e7;
+  --accent: #0071e3;
+  --accent-strong: #0057ae;
+  --accent-soft: #e8f2ff;
+  --shadow-soft: 0 8px 24px rgba(24, 30, 45, .06);
+  --feature-surface: #f3f3f5;
+  --feature-cta: #0068cf;
+}
+
+:root[data-theme='dark'] {
+  --bg: #101113;
+  --bg-soft: #191a1d;
+  --surface: #1c1d21;
+  --surface-card: #24252a;
+  --surface-card-muted: #24252a;
+  --surface-card-strong: #27282e;
+  --accent: #72b5ff;
+  --accent-strong: #a8d2ff;
+  --accent-soft: #193654;
+  --feature-surface: #20232a;
+  --feature-cta: #0068cf;
+}
+
+body:has(.catalog-topbar) { background: var(--bg); }
+body:has(.catalog-topbar)::before { display: none; }
+app-product-list .catalog-page.catalog-page {
+  --page-pad: clamp(1rem, 5.35vw, 4.5rem);
+  max-width: 1440px;
+  overflow: clip;
+  padding: 0 var(--page-pad) 5rem;
+}
+.catalog-topbar {
+  margin-inline: calc(-1 * var(--page-pad));
+  background: var(--bg-soft);
+}
+.catalog-topbar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(100% - 2 * var(--page-pad), 1000px);
+  min-height: 44px;
+  margin-inline: auto;
+  gap: .5rem;
+}
+.catalog-topbar__brand, .catalog-topbar__actions a, .catalog-topbar__actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--text);
+  font-size: .81rem;
+  text-decoration: none;
+}
+.catalog-topbar__brand { font-size: .96rem; font-weight: 760; white-space: nowrap; }
+.catalog-topbar__brand span { color: var(--accent-strong); }
+.catalog-topbar__actions { display: flex; gap: clamp(.6rem, 3vw, 2rem); align-items: center; }
+.catalog-topbar__actions button { border: 0; padding: 0; background: none; cursor: pointer; }
+.catalog-topbar a:hover, .catalog-topbar button:hover { color: var(--accent-strong); }
+.catalog-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin: clamp(2rem, 4.7vw, 4.4rem) 0 clamp(1.8rem, 3.3vw, 3.25rem); }
+.catalog-title h1 { margin: 0; font-size: clamp(3.1rem, 6vw, 5.4rem); font-weight: 760; line-height: 1.03; letter-spacing: -.064em; }
+.catalog-title p { max-width: 18ch; color: var(--muted); margin: 0 0 .32rem; font-size: clamp(.92rem, 1.35vw, 1.2rem); line-height: 1.35; text-align: right; }
+app-product-list .catalog-page .section-switcher {
+  position: relative;
+  display: flex;
+  inset: auto;
+  justify-content: flex-start;
+  width: auto;
+  gap: clamp(.3rem, 2vw, 1.1rem);
+  margin: 0 0 clamp(1.9rem, 5vw, 4rem);
+  padding: 0 0 .35rem;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+app-product-list .catalog-page .section-switcher__button {
+  flex: 0 0 clamp(4.5rem, 9vw, 7rem);
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 76px;
+  padding: .35rem .25rem .7rem;
+  gap: .65rem;
+  border-radius: 1rem;
+  color: var(--text);
+  background: transparent;
+  font-size: .9rem;
+  font-weight: 610;
+}
+app-product-list .catalog-page .section-switcher__button:hover { background: var(--bg-soft); }
+app-product-list .catalog-page .section-switcher__button[aria-current='true'] { color: var(--accent-strong); }
+app-product-list .catalog-page .section-switcher__icon {
+  box-sizing: content-box;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: .65rem;
+  border-radius: 1rem;
+  background: var(--bg-soft);
+}
+app-product-list .catalog-page .section-switcher__button[aria-current='true'] .section-switcher__icon { background: var(--accent-soft); }
+.catalog-feature { overflow: hidden; margin-bottom: clamp(2rem, 4vw, 4rem); border-radius: clamp(1.25rem, 2.1vw, 1.8rem); background: var(--feature-surface); }
+.catalog-feature__head { display: flex; align-items: center; justify-content: space-between; gap: 1.35rem; padding: clamp(1.3rem, 3.55vw, 3rem) clamp(1.3rem, 3.55vw, 3rem) 0; }
+.catalog-feature__kicker { margin: 0 0 .45rem; color: var(--muted); font-size: .73rem; font-weight: 750; letter-spacing: .12em; }
+.catalog-feature__head h2 { margin: 0; font-size: clamp(2rem, 4.15vw, 3.6rem); line-height: 1.06; letter-spacing: -.054em; text-wrap: balance; }
+.catalog-feature__subtitle { margin: .45rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.44rem); }
+.catalog-feature__button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .65rem 1.15rem;
+  border-radius: 100vw;
+  background: var(--feature-cta);
+  color: #fff;
+  text-decoration: none;
+}
+.catalog-feature__button:hover { background: #005bb7; }
+.catalog-feature__button span { font-size: 1.25em; }
+.catalog-feature__art { display: grid; justify-items: center; margin: clamp(.35rem, 2vw, 1.5rem) 0 .65rem; }
+.catalog-feature__art svg { display: block; width: min(100%, 770px); height: auto; }
+.catalog-account { max-width: 38rem; margin: 3rem auto 0; }
+.catalog-page :is(a, button):focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+.catalog-page :is(#portada, #seccion-activa, #acceso-salon) { scroll-margin-block-start: 1rem; }
+@media (max-width: 620px) {
+  app-product-list .catalog-page.catalog-page { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom)); }
+  .catalog-title { display: block; }
+  .catalog-title p { margin: .5rem 0 0; text-align: left; max-width: none; }
+  .catalog-feature__head { align-items: flex-start; flex-direction: column; gap: .9rem; }
+  .catalog-topbar__inner { min-height: calc(44px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+  .catalog-feature__art svg { width: 131%; max-width: none; margin-inline: -15.5%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

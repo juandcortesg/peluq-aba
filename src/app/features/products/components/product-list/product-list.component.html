@@ -1,51 +1,42 @@
 <div class="catalog-page">
-  <div class="catalog-page__glow catalog-page__glow--top"></div>
-  <div class="catalog-page__glow catalog-page__glow--bottom"></div>
 
-  <header class="hero">
-    <div class="hero__copy">
-      <div>
-        <h1>Gestion de peluqueria Beta</h1>
-        <p style="margin: 0.85rem 0 0; max-width: 32rem; color: var(--muted); line-height: 1.6;">
-          {{ heroLead }}
-        </p>
-      </div>
-
-      <div style="display: grid; gap: 0.75rem; justify-items: end; width: min(100%, 360px);">
-        <button type="button" class="theme-toggle-button" (click)="toggleTheme()">
-          {{ themeToggleLabel }}
-        </button>
-
-        <app-access-panel
-          [isAuthReady]="isAuthReady"
-          [isAdmin]="isAdmin"
-          [currentUserEmail]="currentUserEmail"
-          [adminEmail]="adminEmail"
-          [isSendingAccessLink]="isSendingAdminAccessLink"
-          (requestAdminAccess)="sendAdminAccessLink()"
-          (signOutRequested)="signOutAdministrator()"
-        ></app-access-panel>
+  <header class="catalog-topbar">
+    <div class="catalog-topbar__inner">
+      <a class="catalog-topbar__brand" href="#portada"><span aria-hidden="true">✦</span> peluq-ABA</a>
+      <div class="catalog-topbar__actions">
+        <a href="#acceso-salon">{{ isAdmin ? 'Administración' : 'Acceso' }}</a>
+        <button type="button" (click)="toggleTheme()">{{ themeToggleLabel }}</button>
       </div>
     </div>
   </header>
 
-  <section class="section-switcher" style="display: grid;" [style.--section-count]="sectionSwitcherColumnCount">
+  <div id="portada" class="catalog-title">
+    <h1>Salón.</h1>
+    <p>Productos y servicios de peluquería</p>
+  </div>
+
+
+  <nav class="section-switcher" aria-label="Secciones del salón" [style.--section-count]="sectionSwitcherColumnCount">
     <button
       type="button"
       class="section-switcher__button"
       [class.section-switcher__button--active]="activeSection === 'products'"
+      [attr.aria-current]="activeSection === 'products' ? 'true' : null"
       (click)="setActiveSection('products')"
     >
-      Productos
+      <svg class="section-switcher__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h16v12H4zM8 8V6a4 4 0 0 1 8 0v2"/></svg>
+      <span>Productos</span>
     </button>
 
     <button
       type="button"
       class="section-switcher__button section-switcher__button--services"
       [class.section-switcher__button--active]="activeSection === 'services'"
+      [attr.aria-current]="activeSection === 'services' ? 'true' : null"
       (click)="setActiveSection('services')"
     >
-      Servicios
+      <svg class="section-switcher__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m13 3-2 6-6 2 6 2 2 6 2-6 6-2-6-2zM5 15v6m-3-3h6"/></svg>
+      <span>Servicios</span>
     </button>
 
     <button
@@ -53,9 +44,11 @@
       type="button"
       class="section-switcher__button section-switcher__button--cash"
       [class.section-switcher__button--active]="activeSection === 'cash'"
+      [attr.aria-current]="activeSection === 'cash' ? 'true' : null"
       (click)="setActiveSection('cash')"
     >
-      Caja
+      <svg class="section-switcher__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18m-13 4h3"/></svg>
+      <span>Caja</span>
     </button>
 
     <button
@@ -63,9 +56,11 @@
       type="button"
       class="section-switcher__button section-switcher__button--inventory"
       [class.section-switcher__button--active]="activeSection === 'inventory'"
+      [attr.aria-current]="activeSection === 'inventory' ? 'true' : null"
       (click)="setActiveSection('inventory')"
     >
-      Inventario
+      <svg class="section-switcher__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5m-9 5v9"/></svg>
+      <span>Inventario</span>
     </button>
 
     <button
@@ -73,13 +68,60 @@
       type="button"
       class="section-switcher__button section-switcher__button--support"
       [class.section-switcher__button--active]="activeSection === 'support'"
+      [attr.aria-current]="activeSection === 'support' ? 'true' : null"
       (click)="setActiveSection('support')"
     >
-      Soporte
+      <svg class="section-switcher__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></svg>
+      <span>Soporte</span>
     </button>
+  </nav>
+
+  <section class="catalog-feature" *ngIf="activeSection === 'products' || activeSection === 'services'" aria-labelledby="titulo-destacado">
+    <div class="catalog-feature__head">
+      <div>
+        <p class="catalog-feature__kicker">{{ activeSection === 'products' ? 'CUIDADO CAPILAR' : 'EN EL SALÓN' }}</p>
+        <h2 id="titulo-destacado">{{ activeSection === 'products' ? 'Cuida tu cabello.' : 'Renueva tu estilo.' }}</h2>
+        <p class="catalog-feature__subtitle">{{ activeSection === 'products' ? 'Explora el catálogo del salón.' : 'Conoce los servicios de peluquería.' }}</p>
+      </div>
+      <a class="catalog-feature__button" href="#seccion-activa">{{ activeSection === 'products' ? 'Ver productos' : 'Ver servicios' }} <span aria-hidden="true">›</span></a>
+    </div>
+    <div class="catalog-feature__art" aria-hidden="true">
+      <svg viewBox="0 0 820 290" width="820" height="290" focusable="false">
+        <defs>
+          <linearGradient id="botella-clara"><stop stop-color="#acab9d"/><stop offset=".22" stop-color="#fff8df"/><stop offset=".63" stop-color="#e9debf"/><stop offset="1" stop-color="#9a927a"/></linearGradient>
+          <linearGradient id="botella-azul"><stop stop-color="#151a31"/><stop offset=".23" stop-color="#5d72a8"/><stop offset=".63" stop-color="#303e6a"/><stop offset="1" stop-color="#10152b"/></linearGradient>
+          <linearGradient id="botella-rosa"><stop stop-color="#8d6059"/><stop offset=".22" stop-color="#f4c8b8"/><stop offset=".62" stop-color="#d29888"/><stop offset="1" stop-color="#885852"/></linearGradient>
+          <linearGradient id="tapa-metal"><stop stop-color="#24252b"/><stop offset=".32" stop-color="#62636b"/><stop offset=".7" stop-color="#353640"/><stop offset="1" stop-color="#1c1d23"/></linearGradient>
+          <radialGradient id="sombra-catalogo"><stop stop-color="#151b2b" stop-opacity=".30"/><stop offset="1" stop-color="#151b2b" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="420" cy="266" rx="299" ry="23" fill="url(#sombra-catalogo)"/>
+        <g transform="translate(185,65) rotate(-11,75,190)">
+          <rect x="50" y="10" width="53" height="35" rx="6" fill="url(#tapa-metal)"/>
+          <path d="M46 34h61v14c0 8 25 9 25 33v100q0 20-20 20H40q-20 0-20-20V81c0-24 26-25 26-33z" fill="url(#botella-clara)"/>
+          <rect x="33" y="100" width="86" height="61" rx="3" fill="#fffdf4" opacity=".83"/>
+          <path d="M49 122h53m-42 18h31" stroke="#827960" stroke-width="2"/>
+        </g>
+        <g transform="translate(478,102) rotate(11,73,160)">
+          <rect x="20" y="42" width="126" height="116" rx="24" fill="url(#botella-rosa)"/>
+          <rect x="18" y="29" width="130" height="35" rx="9" fill="url(#tapa-metal)"/>
+          <rect x="44" y="83" width="79" height="49" rx="4" fill="#fff7f1" opacity=".86"/>
+          <path d="M56 99h55m-43 15h30" stroke="#a26d64" stroke-width="2"/>
+        </g>
+        <g transform="translate(337,11)">
+          <path d="M56 15V5q0-5 7-5h76q11 0 11 9v8h-26v-4H91v11z" fill="url(#tapa-metal)"/>
+          <rect x="59" y="16" width="50" height="37" rx="5" fill="url(#tapa-metal)"/>
+          <rect x="17" y="43" width="134" height="216" rx="31" fill="url(#botella-azul)"/>
+          <rect x="35" y="116" width="98" height="80" rx="3" fill="#e5eaf7" opacity=".93"/>
+          <text x="84" y="148" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="2" fill="#22294c" font-family="system-ui, sans-serif">PELUQ</text>
+          <text x="84" y="171" text-anchor="middle" font-size="9" letter-spacing="3" fill="#4b5573" font-family="system-ui, sans-serif">ABA</text>
+          <path d="M30 166V80q0-15 12-20" fill="none" stroke="#b1c5fa" stroke-width="3" opacity=".55"/>
+        </g>
+      </svg>
+    </div>
   </section>
 
-  <section class="overview-card" *ngIf="activeSection === 'products'">
+
+  <section class="overview-card" *ngIf="isAdmin && !productsErrorMessage && !isLoadingProducts && activeSection === 'products'">
     <div class="overview-card__header">
       <div>
         <span class="section-heading__eyebrow">Productos</span>
@@ -109,7 +151,7 @@
     </div>
   </section>
 
-  <section class="overview-card overview-card--services" *ngIf="activeSection === 'services'">
+  <section class="overview-card overview-card--services" *ngIf="isAdmin && !servicesErrorMessage && !isLoadingServices && activeSection === 'services'">
     <div class="overview-card__header">
       <div>
         <span class="section-heading__eyebrow">Servicios</span>
@@ -139,7 +181,7 @@
     </div>
   </section>
 
-  <section class="overview-card overview-card--cash" *ngIf="isAdmin && activeSection === 'cash'">
+  <section class="overview-card overview-card--cash" *ngIf="isAdmin && !cashErrorMessage && !isLoadingCash && activeSection === 'cash'">
     <div class="overview-card__header">
       <div>
         <span class="section-heading__eyebrow">Caja</span>
@@ -169,7 +211,7 @@
     </div>
   </section>
 
-  <section class="overview-card overview-card--inventory" *ngIf="isAdmin && activeSection === 'inventory'">
+  <section class="overview-card overview-card--inventory" *ngIf="isAdmin && !inventoryErrorMessage && !isLoadingInventory && activeSection === 'inventory'">
     <div class="overview-card__header">
       <div>
         <span class="section-heading__eyebrow">Inventario</span>
@@ -199,7 +241,7 @@
     </div>
   </section>
 
-  <section class="overview-card overview-card--support" *ngIf="isAdmin && activeSection === 'support'">
+  <section class="overview-card overview-card--support" *ngIf="isAdmin && !supportErrorMessage && !isLoadingSupport && activeSection === 'support'">
     <div class="overview-card__header">
       <div>
         <span class="section-heading__eyebrow">Soporte y ayuda</span>
@@ -229,7 +271,7 @@
     </div>
   </section>
 
-  <main class="workspace" *ngIf="activeSection === 'products'" [style.gridTemplateColumns]="isAdmin ? null : '1fr'">
+  <main id="seccion-activa" class="workspace" tabindex="-1" *ngIf="activeSection === 'products'" [style.gridTemplateColumns]="isAdmin ? null : '1fr'">
     <section class="workspace__form" *ngIf="isAdmin">
       <app-product-form
         [productToEdit]="editingProduct"
@@ -248,7 +290,7 @@
               {{
                 isAdmin
                   ? 'Seleccionaste productos. Aqui ves y administras unicamente este apartado.'
-                  : 'Seleccionaste productos. En este modo solo puedes consultar el catalogo disponible.'
+                  : 'Descubre los productos disponibles en el salón.'
               }}
             </p>
           </div>
@@ -259,11 +301,12 @@
         </div>
 
         <div *ngIf="productsErrorMessage" class="state-message state-message--error">
-          {{ productsErrorMessage }}
+          <div role="alert"><strong>No pudimos cargar esta sección</strong><p>{{ productsErrorMessage }}</p></div>
+          <button type="button" class="retry-button" (click)="loadProducts()">Reintentar</button>
         </div>
 
-        <div *ngIf="isLoadingProducts" class="loading-grid">
-          <div class="loading-card" *ngFor="let placeholder of [1, 2, 3]"></div>
+        <div *ngIf="isLoadingProducts" class="loading-grid" role="status" aria-label="Cargando contenido">
+          <div class="loading-card" aria-hidden="true" *ngFor="let placeholder of [1, 2, 3]"></div>
         </div>
 
         <div *ngIf="!isLoadingProducts && products.length" class="catalog-grid">
@@ -272,6 +315,8 @@
               <img
                 [src]="product.image_url || defaultImageUrl"
                 [alt]="product.name"
+                loading="lazy"
+                decoding="async"
                 (error)="onImageError($event)"
               />
             </div>
@@ -293,7 +338,7 @@
                 }}
               </p>
 
-              <div class="product-card__footer">
+              <div class="product-card__footer" *ngIf="isAdmin">
                 <span>Creado {{ product.created_at | date:'d MMM y':'':'es-CO' }}</span>
                 <span>ID {{ product.id | slice:0:8 }}</span>
               </div>
@@ -321,7 +366,7 @@
           </article>
         </div>
 
-        <div *ngIf="!isLoadingProducts && !products.length" class="empty-state">
+        <div *ngIf="!isLoadingProducts && !productsErrorMessage && !products.length" class="empty-state">
           <span class="empty-state__eyebrow">Catalogo vacio</span>
           <h3>{{ isAdmin ? 'Empieza agregando tu primer producto.' : 'Aun no hay productos visibles.' }}</h3>
           <p>
@@ -336,7 +381,7 @@
     </section>
   </main>
 
-  <main class="workspace" *ngIf="activeSection === 'services'" [style.gridTemplateColumns]="isAdmin ? null : '1fr'">
+  <main id="seccion-activa" class="workspace" tabindex="-1" *ngIf="activeSection === 'services'" [style.gridTemplateColumns]="isAdmin ? null : '1fr'">
     <section class="workspace__form" *ngIf="isAdmin">
       <app-service-form
         [serviceToEdit]="editingService"
@@ -355,7 +400,7 @@
               {{
                 isAdmin
                   ? 'Seleccionaste servicios. Aqui se despliega solo este apartado con su propio formulario.'
-                  : 'Seleccionaste servicios. En este modo solo puedes revisar el listado publicado.'
+                  : 'Descubre los tratamientos y servicios del salón.'
               }}
             </p>
           </div>
@@ -371,11 +416,12 @@
         </div>
 
         <div *ngIf="servicesErrorMessage" class="state-message state-message--error">
-          {{ servicesErrorMessage }}
+          <div role="alert"><strong>No pudimos cargar esta sección</strong><p>{{ servicesErrorMessage }}</p></div>
+          <button type="button" class="retry-button" (click)="loadServices()">Reintentar</button>
         </div>
 
-        <div *ngIf="isLoadingServices" class="loading-grid">
-          <div class="loading-card" *ngFor="let placeholder of [1, 2, 3]"></div>
+        <div *ngIf="isLoadingServices" class="loading-grid" role="status" aria-label="Cargando contenido">
+          <div class="loading-card" aria-hidden="true" *ngFor="let placeholder of [1, 2, 3]"></div>
         </div>
 
         <div *ngIf="!isLoadingServices && services.length" class="service-grid">
@@ -420,7 +466,7 @@
           </article>
         </div>
 
-        <div *ngIf="!isLoadingServices && !services.length" class="empty-state">
+        <div *ngIf="!isLoadingServices && !servicesErrorMessage && !services.length" class="empty-state">
           <span class="empty-state__eyebrow">Sin servicios</span>
           <h3>{{ isAdmin ? 'Agrega tu primer servicio.' : 'Aun no hay servicios visibles.' }}</h3>
           <p>
@@ -435,7 +481,7 @@
     </section>
   </main>
 
-  <main class="workspace" *ngIf="isAdmin && activeSection === 'cash'">
+  <main id="seccion-activa" class="workspace" tabindex="-1" *ngIf="isAdmin && activeSection === 'cash'">
     <section class="workspace__form">
       <app-cash-form
         [movementToEdit]="editingCashMovement"
@@ -520,14 +566,15 @@
         </div>
 
         <div *ngIf="cashErrorMessage" class="state-message state-message--error">
-          {{ cashErrorMessage }}
+          <div role="alert"><strong>No pudimos cargar esta sección</strong><p>{{ cashErrorMessage }}</p></div>
+          <button type="button" class="retry-button" (click)="loadCashMovements()">Reintentar</button>
         </div>
 
-        <div *ngIf="isLoadingCash" class="loading-grid">
-          <div class="loading-card" *ngFor="let placeholder of [1, 2, 3]"></div>
+        <div *ngIf="isLoadingCash" class="loading-grid" role="status" aria-label="Cargando contenido">
+          <div class="loading-card" aria-hidden="true" *ngFor="let placeholder of [1, 2, 3]"></div>
         </div>
 
-        <ng-container *ngIf="!isLoadingCash">
+        <ng-container *ngIf="!isLoadingCash && !cashErrorMessage">
           <div class="cash-stat-grid">
             <article class="cash-stat-card cash-stat-card--income">
               <span>Ingresos del rango</span>
@@ -727,7 +774,7 @@
     </section>
   </main>
 
-  <main class="workspace" *ngIf="isAdmin && activeSection === 'inventory'">
+  <main id="seccion-activa" class="workspace" tabindex="-1" *ngIf="isAdmin && activeSection === 'inventory'">
     <section class="workspace__form">
       <app-inventory-form
         [inventoryItems]="inventoryItems"
@@ -806,14 +853,15 @@
         </div>
 
         <div *ngIf="inventoryErrorMessage" class="state-message state-message--error">
-          {{ inventoryErrorMessage }}
+          <div role="alert"><strong>No pudimos cargar esta sección</strong><p>{{ inventoryErrorMessage }}</p></div>
+          <button type="button" class="retry-button" (click)="loadInventoryData()">Reintentar</button>
         </div>
 
-        <div *ngIf="isLoadingInventory" class="loading-grid">
-          <div class="loading-card" *ngFor="let placeholder of [1, 2, 3]"></div>
+        <div *ngIf="isLoadingInventory" class="loading-grid" role="status" aria-label="Cargando contenido">
+          <div class="loading-card" aria-hidden="true" *ngFor="let placeholder of [1, 2, 3]"></div>
         </div>
 
-        <ng-container *ngIf="!isLoadingInventory">
+        <ng-container *ngIf="!isLoadingInventory && !inventoryErrorMessage">
           <div class="inventory-stat-grid">
             <article class="inventory-stat-card inventory-stat-card--neutral">
               <span>Items visibles</span>
@@ -1035,7 +1083,7 @@
     </section>
   </main>
 
-  <main class="workspace" *ngIf="isAdmin && activeSection === 'support'">
+  <main id="seccion-activa" class="workspace" tabindex="-1" *ngIf="isAdmin && activeSection === 'support'">
     <section class="workspace__form">
       <app-support-form
         [supportContext]="supportContext"
@@ -1065,14 +1113,15 @@
         </div>
 
         <div *ngIf="supportErrorMessage" class="state-message state-message--error">
-          {{ supportErrorMessage }}
+          <div role="alert"><strong>No pudimos cargar esta sección</strong><p>{{ supportErrorMessage }}</p></div>
+          <button type="button" class="retry-button" (click)="loadSupportTickets()">Reintentar</button>
         </div>
 
-        <div *ngIf="isLoadingSupport" class="loading-grid">
-          <div class="loading-card" *ngFor="let placeholder of [1, 2, 3]"></div>
+        <div *ngIf="isLoadingSupport" class="loading-grid" role="status" aria-label="Cargando contenido">
+          <div class="loading-card" aria-hidden="true" *ngFor="let placeholder of [1, 2, 3]"></div>
         </div>
 
-        <ng-container *ngIf="!isLoadingSupport">
+        <ng-container *ngIf="!isLoadingSupport && !supportErrorMessage">
           <div class="support-stat-grid">
             <article class="support-stat-card support-stat-card--warning">
               <span>Casos abiertos</span>
@@ -1217,4 +1266,15 @@
       </section>
     </section>
   </main>
+  <footer id="acceso-salon" class="catalog-account" aria-label="Acceso del personal">
+    <app-access-panel
+          [isAuthReady]="isAuthReady"
+          [isAdmin]="isAdmin"
+          [currentUserEmail]="currentUserEmail"
+          [adminEmail]="adminEmail"
+          [isSendingAccessLink]="isSendingAdminAccessLink"
+          (requestAdminAccess)="sendAdminAccessLink()"
+          (signOutRequested)="signOutAdministrator()"
+        ></app-access-panel>
+  </footer>
 </div>
